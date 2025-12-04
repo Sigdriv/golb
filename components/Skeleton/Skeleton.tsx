@@ -1,43 +1,35 @@
-/* eslint-disable react/no-children-prop */
 'use client';
 
 import { Skeleton as HeroSkeleton } from '@heroui/react';
 
-import { TextInput } from '../TextInput/TextInput';
 import { Select } from '../Select/Select';
-import { Card } from '../Card/Card';
+import { TextInput } from '../TextInput/TextInput';
 
 type SelectElement = 'textInput' | 'select';
 
 type BaseProps = {
   isLoading: boolean;
+  className?: string;
 };
 
 type ChildrenProps = {
   children: React.ReactNode;
   elements?: never;
-  count?: never;
 };
 
 type ElementProps = {
   children?: never;
   elements: SelectElement[];
-  count?: never;
-};
-type TeamsProp = {
-  children?: never;
-  elements: 'teams'[];
-  count: number;
 };
 
-type Props = BaseProps & (ChildrenProps | TeamsProp | ElementProps);
+type Props = BaseProps & (ChildrenProps | ElementProps);
 
-export function Skeleton({ children, isLoading, count, elements }: Props) {
+export function Skeleton({ children, isLoading, elements, className }: Props) {
   if (!isLoading) return children;
 
   if (children) {
     return (
-      <HeroSkeleton className="rounded-medium w-full" isLoaded={!isLoading}>
+      <HeroSkeleton className={`rounded-medium w-full ${className}`} isLoaded={!isLoading}>
         {children}
       </HeroSkeleton>
     );
@@ -45,27 +37,6 @@ export function Skeleton({ children, isLoading, count, elements }: Props) {
 
   if (elements) {
     return elements.map((element, index) => {
-      if (element === 'teams' && count) {
-        return (
-          <div
-            key={`${element}-${index}`}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full"
-          >
-            {Array.from({ length: count }).map((_, i) => (
-              <HeroSkeleton
-                key={`${element}-${index}-${i}`}
-                className="rounded-medium w-full mb-4"
-                isLoaded={!isLoading}
-              >
-                <div className="w-96 min-h-40">
-                  <Card children={null} header="" width="max-w-md" />
-                </div>
-              </HeroSkeleton>
-            ))}
-          </div>
-        );
-      }
-
       return (
         <HeroSkeleton
           key={`${element}-${index}`}
@@ -77,12 +48,7 @@ export function Skeleton({ children, isLoading, count, elements }: Props) {
           )}
 
           {element === 'select' && (
-            <Select
-              label="Label"
-              options={[]}
-              value={undefined}
-              onChange={() => {}}
-            />
+            <Select label="Label" options={[]} value={undefined} onChange={() => {}} />
           )}
         </HeroSkeleton>
       );

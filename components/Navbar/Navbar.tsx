@@ -1,3 +1,10 @@
+import clsx from 'clsx';
+import NextLink from 'next/link';
+
+import { GithubIcon, Logo } from '@/components/icons';
+import { ThemeSwitch } from '@/components/theme-switch';
+import { siteConfig } from '@/config/site';
+import { Link } from '@heroui/link';
 import {
   Navbar as HeroUINavbar,
   NavbarContent,
@@ -5,14 +12,7 @@ import {
   NavbarBrand,
   NavbarItem,
 } from '@heroui/navbar';
-import { Link } from '@heroui/link';
 import { link as linkStyles } from '@heroui/theme';
-import NextLink from 'next/link';
-import clsx from 'clsx';
-
-import { siteConfig } from '@/config/site';
-import { ThemeSwitch } from '@/components/theme-switch';
-import { GithubIcon, Logo } from '@/components/icons';
 
 export function Navbar() {
   return (

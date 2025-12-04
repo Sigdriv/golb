@@ -1,7 +1,6 @@
 'use client';
 
 import { Input, Textarea } from '@heroui/react';
-import { useState } from 'react';
 
 interface Props {
   label: string;

@@ -6,4 +6,5 @@ export type Blog = {
   publishedAt: string;
   tags: string[];
   views: string;
+  file: string;
 };

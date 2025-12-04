@@ -4,9 +4,7 @@ type Params = {
   url: string;
 };
 
-export async function get<T, ErrorData = undefined>({
-  url,
-}: Params): Promise<T> {
+export async function get<T, ErrorData = undefined>({ url }: Params): Promise<T> {
   const res: Response = await fetch(url);
 
   if (!res.ok) {

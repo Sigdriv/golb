@@ -6,13 +6,7 @@ import { Code as HeroCode } from '@heroui/react';
 
 interface Props {
   children: ReactNode;
-  color?:
-    | 'default'
-    | 'primary'
-    | 'secondary'
-    | 'success'
-    | 'warning'
-    | 'danger';
+  color?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
 }
 
 export function Code({ children, color = 'default' }: Props) {

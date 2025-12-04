@@ -1,7 +1,8 @@
 'use client';
 
-import type { TkError } from '@http';
 import type { JSX } from 'react';
+
+import type { TkError } from '@http';
 
 import {
   Table as HeroTable,
@@ -12,8 +13,8 @@ import {
   TableRow,
 } from '@heroui/react';
 
-import { Spinner } from '../Spinner/Spinner';
 import { QueryError } from '../QueryError/QueryError';
+import { Spinner } from '../Spinner/Spinner';
 
 interface Props {
   header: { label: string }[];
@@ -31,9 +32,7 @@ export function Table({ header, items, emptyText, isLoading, error }: Props) {
       <HeroTable isHeaderSticky isStriped>
         <TableHeader columns={header}>
           {header.map(({ label }, index) => (
-            <TableColumn key={JSON.stringify({ label, index })}>
-              {label}
-            </TableColumn>
+            <TableColumn key={JSON.stringify({ label, index })}>{label}</TableColumn>
           ))}
         </TableHeader>
 

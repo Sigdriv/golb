@@ -131,28 +131,33 @@ export default defineConfig([
       ],
 
       'import/order': [
-        'warn',
+        'error',
         {
-          groups: [
-            'type',
-            'builtin',
-            'object',
-            'external',
-            'internal',
-            'parent',
-            'sibling',
-            'index',
-          ],
+          groups: [['builtin', 'external'], 'internal', ['parent', 'sibling', 'index']],
 
           pathGroups: [
             {
-              pattern: '~/**',
+              pattern: '@**',
+              group: 'external',
+              position: 'after',
+            },
+            {
+              pattern: '@**/**',
               group: 'external',
               position: 'after',
             },
           ],
 
+          pathGroupsExcludedImportTypes: [],
+
           'newlines-between': 'always',
+
+          alphabetize: {
+            order: 'asc',
+            caseInsensitive: true,
+          },
+
+          distinctGroup: true,
         },
       ],
 

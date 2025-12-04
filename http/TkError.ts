@@ -58,9 +58,7 @@ export class TkError<ErrorData = undefined> extends Error {
   }
 }
 
-export async function resToTkError<ErrorData>(
-  res: Response
-): Promise<TkError<ErrorData>> {
+export async function resToTkError<ErrorData>(res: Response): Promise<TkError<ErrorData>> {
   const resBody = await res.json();
   const { data, error } = resBody;
 

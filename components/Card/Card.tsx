@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import { Card as HeroCard, CardHeader, CardBody, Progress } from '@heroui/react';
+import { Card as HeroCard, CardHeader, CardBody } from '@heroui/react';
 
 import { Header1 } from '../typography';
 
@@ -11,6 +11,8 @@ type BaseProps = {
   align?: 'left' | 'center' | 'right';
   fullHeight?: boolean;
   width?: 'full' | 'max-w-md' | 'max-w-lg' | 'max-w-xl' | 'max-w-2xl';
+  isPressable?: boolean;
+  onPress?: () => void;
 };
 
 type Props = BaseProps & {
@@ -31,11 +33,15 @@ export function Card({
   align = 'left',
   fullHeight = false,
   width = 'full',
+  isPressable = false,
+  onPress,
 }: Props) {
   return (
     <div className={`${alignmentClasses[align]}  ${width === 'full' ? 'w-full' : width}`}>
       <HeroCard
         className={`w-full max-w-full sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl p-4 ${fullHeight ? 'h-full' : ''}`}
+        isPressable={isPressable}
+        onPress={onPress}
       >
         <CardHeader className={`w-full ${alignmentClasses[headerAlign]}`}>
           {header && <Header1 isCardHeader>{header}</Header1>}

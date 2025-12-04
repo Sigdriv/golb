@@ -9,8 +9,8 @@ export const siteConfig = {
       href: '/',
     },
     {
-      label: 'Blog',
-      href: '/blog',
+      label: 'Blogs',
+      href: '/blogs',
     },
   ],
   navMenuItems: [
@@ -49,7 +49,7 @@ export const siteConfig = {
   ],
   links: {
     github: 'https://github.com/Sigdriv/golb',
-    blog: '/blog',
+    blog: '/blogs',
     // twitter: 'https://twitter.com/hero_ui',
     // docs: 'https://heroui.com',
     // discord: 'https://discord.gg/9b6yyZKmH4',

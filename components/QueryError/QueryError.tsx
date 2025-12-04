@@ -1,7 +1,6 @@
 'use client';
 
 import type { TkError } from '@http';
-
 import { errorDescriptionMapper, errorTitleMapper } from '@http';
 
 import { InfoBox } from '../InfoBox/InfoBox';

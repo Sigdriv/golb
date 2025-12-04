@@ -1,12 +1,13 @@
 import '@/styles/globals.css';
-import { Metadata, Viewport } from 'next';
 import clsx from 'clsx';
+import type { Metadata, Viewport } from 'next';
+
+import { Footer, Navbar } from '@components';
+
+import { fontSans } from '@/config/fonts';
+import { siteConfig } from '@/config/site';
 
 import { Providers } from './providers';
-
-import { siteConfig } from '@/config/site';
-import { fontSans } from '@/config/fonts';
-import { Footer, Navbar } from '@components';
 
 export const metadata: Metadata = {
   title: {
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html suppressHydrationWarning lang="en">
       <head />
+
       <body
         className={clsx(
           'min-h-screen text-foreground bg-background font-sans antialiased',

@@ -1,7 +1,18 @@
 import { get } from '@http';
-import { urls } from '../urls';
-import { Blog } from './types';
 
-export function getBlogs(): Promise<Blog[]> {
-  return get({ url: urls.blogs });
+import type { Blog } from './types';
+import { urls } from '../urls';
+
+export async function getBlogs(): Promise<Blog[]> {
+  const { blogs } = await get<{ blogs: Blog[] }>({ url: urls.blogs });
+
+  return blogs;
+}
+
+export interface GetBlogParams {
+  id: string;
+}
+
+export function getBlog({ id }: GetBlogParams): Promise<Blog> {
+  return get({ url: urls.blog(id) });
 }

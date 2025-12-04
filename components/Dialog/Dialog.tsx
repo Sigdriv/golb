@@ -2,13 +2,7 @@
 
 import type { JSX } from 'react';
 
-import {
-  Modal,
-  ModalBody,
-  ModalContent,
-  ModalFooter,
-  ModalHeader,
-} from '@heroui/react';
+import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from '@heroui/react';
 
 import { Button } from '../Button/Button';
 import { Form } from '../Form/Form';
@@ -37,29 +31,20 @@ export function Dialog({
   isForm = false,
 }: Props) {
   return (
-    <Modal
-      backdrop="blur"
-      isOpen={isOpen}
-      placement="center"
-      onOpenChange={onClose}
-    >
+    <Modal backdrop="blur" isOpen={isOpen} placement="center" onOpenChange={onClose}>
       <ModalContent>
         {(onClose) => (
           <>
             <ModalHeader>{header}</ModalHeader>
 
             {isForm ? (
-              <Form action="submit" onAction={onSubmit} isDialog>
+              <Form isDialog action="submit" onAction={onSubmit}>
                 <ModalBody className="w-full">{children}</ModalBody>
 
                 <ModalFooter className="w-full">
                   <Button onClick={onClose}>Avbryt</Button>
 
-                  <Button
-                    isLoading={isSubmitting}
-                    type="submit"
-                    variant="solid"
-                  >
+                  <Button isLoading={isSubmitting} type="submit" variant="solid">
                     {submitText}
                   </Button>
                 </ModalFooter>

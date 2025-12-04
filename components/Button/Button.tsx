@@ -1,9 +1,9 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import { Button as HeroButton } from '@heroui/react';
-import { useRouter } from 'next/navigation';
 
 type BaseProps = {
   children: ReactNode;

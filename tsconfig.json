@@ -23,6 +23,9 @@
       "@components": ["./components/index"],
       "@http": ["./http/index"],
       "@types": ["./types/index"],
+      "@hooks": ["./api/hooks/index"],
+      "@api": ["./api/api/index"],
+      "@utils": ["./utils/index"],
       "@/*": ["./*"]
     }
   },
