@@ -9,6 +9,9 @@ const nextConfig = {
       },
     ];
   },
+  experimental: {
+    proxyClientMaxBodySize: 1024 * 1024 * 100, // 100 MB
+  },
 };
 
 module.exports = nextConfig;

@@ -23,11 +23,10 @@ export function Select<T>({
   isError = false,
   isRequired = false,
 }: Props<T>) {
-  const stringValue = String(value);
-
-  const selectedKeys: Set<string> =
-    stringValue && options.some((option) => option.value === stringValue)
-      ? new Set([stringValue])
+  const selectedKeys: Set<string> = Array.isArray(value)
+    ? new Set(value)
+    : value && options.some((option) => option.value === String(value))
+      ? new Set([String(value)])
       : new Set();
 
   return (
@@ -43,6 +42,7 @@ export function Select<T>({
       }}
       placeholder={`Velg en ${label.toLowerCase()}`}
       selectedKeys={selectedKeys}
+      selectionMode="multiple"
       onChange={({ target: { value } }) => onChange(value as T)}
     >
       {(option) => <SelectItem key={option.value}>{option.label}</SelectItem>}

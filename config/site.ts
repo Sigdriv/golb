@@ -12,6 +12,10 @@ export const siteConfig = {
       label: 'Blogs',
       href: '/blogs',
     },
+    {
+      label: 'New Blog',
+      href: '/blogs/new',
+    },
   ],
   navMenuItems: [
     // {

@@ -1,8 +1,11 @@
+export { Autocomplete } from './Autocomplete/Autocomplete';
 export { Button } from './Button/Button';
 export { Card } from './Card/Card';
 export { Checkbox } from './Checkbox/Checkbox';
 export { Code } from './Code/Code';
+export { DateRangePicker, type DateRange } from './DateRangePicker/DateRangePicker';
 export { Dialog } from './Dialog/Dialog';
+export { FileInput } from './FileInput/FileInput';
 export { Footer } from './Footer/Footer';
 export { Form } from './Form/Form';
 export { InfoBox } from './InfoBox/InfoBox';
