@@ -5,7 +5,7 @@ import type { ThemeProviderProps } from 'next-themes';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import * as React from 'react';
 
-import { conflictErrorMapper, errorDescriptionMapper, errorTitleMapper, TkError } from '@http';
+import { errorDescriptionMapper, errorTitleMapper, TkError } from '@http';
 
 import { HeroUIProvider } from '@heroui/system';
 import { addToast, ToastProvider } from '@heroui/toast';
@@ -28,10 +28,7 @@ function onError(error: TkError | Error) {
   if (error instanceof TkError) {
     addToast({
       title: errorTitleMapper[error.statusCode],
-      description:
-        error.statusCode === 409
-          ? conflictErrorMapper[error?.data]
-          : errorDescriptionMapper[error.statusCode],
+      description: errorDescriptionMapper[error.statusCode],
       color: 'danger',
     });
   } else {

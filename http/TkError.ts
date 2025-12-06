@@ -28,13 +28,6 @@ export const errorDescriptionMapper = {
   default: 'Det oppstod en ukjent feil. Vennligst prøv igjen senere.',
 } as const;
 
-export const conflictErrorMapper: Record<string, string> = {
-  teamName: 'Dette lagnavnet er allerede i bruk, venligst velg et annet.',
-  email:
-    'Denne e-postadressen er allerede i bruk. Hvis det er din, logg inn eller tilbakestill passordet ditt',
-  default: 'Denne ressursen er allerede i bruk, vennligst velg en annen.',
-};
-
 export class TkError<ErrorData = undefined> extends Error {
   data?: ErrorData;
   statusCode: 400 | 401 | 403 | 404 | 409 | 410 | 500;

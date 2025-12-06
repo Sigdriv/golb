@@ -97,7 +97,9 @@ export default function NewBlog() {
               errorText={fieldError.tags}
               isError={!!fieldError.tags && isSubmitAttempted}
               label="Tags"
-              options={allTags.map((tag) => ({ value: tag.name, label: tag.name }))}
+              options={allTags
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((tag) => ({ value: tag.name, label: tag.name }))}
               value={newBlog.tags}
               onChange={(value) => {
                 const selectedTags = value.split(',').filter((tag) => tag !== '');
@@ -135,9 +137,12 @@ export default function NewBlog() {
         onClose={() => setIsTagDialogOpen(false)}
         onSubmit={() => {
           if (nyTag.trim()) {
-            if (!allTags.some((tag) => tag.name === nyTag)) setCustomTags([...customTags, nyTag]);
+            const upperTag = nyTag.toLocaleUpperCase();
 
-            setNewBlog({ ...newBlog, tags: [...newBlog.tags, nyTag] });
+            if (!allTags.some((tag) => tag.name === upperTag))
+              setCustomTags([...customTags, upperTag]);
+
+            setNewBlog({ ...newBlog, tags: [...newBlog.tags, upperTag] });
             setNyTag('');
           }
           setIsTagDialogOpen(false);

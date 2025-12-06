@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import type { DateRange } from '@components';
-import { Card, DateRangePicker, Header1, Select, Skeleton } from '@components';
+import { Card, Checkbox, DateRangePicker, Header1, Select, Skeleton } from '@components';
 import { useBlogs } from '@hooks';
 import { formatDatetime } from '@utils';
 
@@ -21,8 +21,10 @@ export default function BlogPage() {
     start: null,
     end: null,
   });
+  const [sortOnDate, setSortOnDate] = useState(true);
+  const [sortOnTags, setSortOnTags] = useState(false);
 
-  const sortedBlogs = sortBlogs(data);
+  const sortedBlogs = sortBlogs({ blogs: data, sortOnDate, sortOnTags });
   const filteredBlogs = filterBlogs({
     blogs: sortedBlogs,
     tags: selectedTags,
@@ -35,7 +37,7 @@ export default function BlogPage() {
     <div>
       <Header1>Blogs</Header1>
 
-      <div className="flex flex-row gap-4 w-lg">
+      <div className="flex flex-row gap-4 w-full justify-between">
         <Select
           label="Tags"
           options={getAllTags(data)}
@@ -54,6 +56,26 @@ export default function BlogPage() {
           value={dateRange}
           onChange={setDateRange}
         />
+
+        <div className="flex flex-col w-full gap-2">
+          <Checkbox
+            isChecked={sortOnDate}
+            label="Sortere på dato (nyeste først)"
+            onChange={(value) => {
+              setSortOnTags(!value);
+              setSortOnDate(value);
+            }}
+          />
+
+          <Checkbox
+            isChecked={sortOnTags}
+            label="Sortere på tags"
+            onChange={(value) => {
+              setSortOnDate(!value);
+              setSortOnTags(value);
+            }}
+          />
+        </div>
       </div>
 
       {isPending && (

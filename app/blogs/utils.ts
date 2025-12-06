@@ -2,10 +2,29 @@ import type { Blog } from '@api';
 import type { DateRange } from '@components';
 import { onlyUnique } from '@utils';
 
-export function sortBlogs(blogs: Blog[]): Blog[] {
-  return blogs.sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+interface SortBlogsParams {
+  blogs: Blog[];
+  sortOnTags?: boolean;
+  sortOnDate?: boolean;
+}
+
+export function sortBlogs({ blogs, sortOnTags, sortOnDate }: SortBlogsParams): Blog[] {
+  return blogs.sort((a, b) => {
+    if (sortOnDate) {
+      const dateComparison = new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+
+      if (dateComparison !== 0) return dateComparison;
+    }
+
+    if (sortOnTags) {
+      const aTagsStr = [...a.tags].sort().join(',');
+      const bTagsStr = [...b.tags].sort().join(',');
+
+      return aTagsStr.localeCompare(bTagsStr);
+    }
+
+    return 0;
+  });
 }
 
 interface FilterBlogsParams {
@@ -31,7 +50,9 @@ export function filterBlogs({ blogs, tags = [], uploadedAtRange }: FilterBlogsPa
 }
 
 export function getAllTags(blogs: Blog[]) {
-  return onlyUnique(blogs.map((blog) => blog.tags)).map((tag) => ({ label: tag, value: tag }));
+  return onlyUnique(blogs.map((blog) => blog.tags))
+    .sort()
+    .map((tag) => ({ label: tag, value: tag }));
 }
 
 export function getMinAndMaxDate(blogs: Blog[]) {
